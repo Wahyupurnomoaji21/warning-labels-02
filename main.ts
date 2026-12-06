@@ -54,7 +54,9 @@ function main(): void {
   validateLabel(label);
   const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
   mkdirSync(outputDir, { recursive: true });
-  writeFileSync(join(outputDir, "entry.txt"), label + "\n", "utf8");
+  // No trailing newline: the file holds exactly the sentence, byte for byte
+  // (the v1 entry that passed the gate wrote it the same way).
+  writeFileSync(join(outputDir, "entry.txt"), label, "utf8");
   console.log(`wrote ${label.length}-char label to ${join(outputDir, "entry.txt")}`);
 }
 
